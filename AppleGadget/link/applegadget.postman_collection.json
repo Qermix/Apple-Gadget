@@ -1,0 +1,372 @@
+{
+	"info": {
+		"_postman_id": "5d6f4bdf-f4d6-49c7-9597-e0e138c2f811",
+		"name": "applegadget",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49801541",
+		"_collection_link": "https://glebyariychuk12345-2433770.postman.co/workspace/Bremix's-Workspace~b2f5cd17-e2e3-4547-8414-b94aefaa5d70/collection/49801541-5d6f4bdf-f4d6-49c7-9597-e0e138c2f811?action=share&source=collection_link&creator=49801541"
+	},
+	"item": [
+		{
+			"name": "http://applegadget/index.php?page=home",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response contains Applegadget\", function () {\r",
+							"    pm.expect(pm.response.text()).to.include(\"AppleGadget\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is less than 2s\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "http://applegadget/index.php?page=home",
+					"protocol": "http",
+					"host": [
+						"applegadget"
+					],
+					"path": [
+						"index.php"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "home"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://applegadget/index.php?page=catalog",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Page contains products grid\", function () {\r",
+							"    pm.expect(pm.response.text()).to.include(\"products-grid\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Has pagination\", function () {\r",
+							"    pm.expect(pm.response.text()).to.include(\"pagination\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://applegadget/index.php?page=catalog",
+					"protocol": "http",
+					"host": [
+						"applegadget"
+					],
+					"path": [
+						"index.php"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "catalog"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://applegadget/index.php?page=product&id=13",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Product details loaded\", function () {\r",
+							"    pm.expect(pm.response.text()).to.include(\"product-main\");\r",
+							"    pm.expect(pm.response.text()).to.include(\"product-price\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://applegadget/index.php?page=product&id=13",
+					"protocol": "http",
+					"host": [
+						"applegadget"
+					],
+					"path": [
+						"index.php"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "product"
+						},
+						{
+							"key": "id",
+							"value": "13"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://applegadget/index.php",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Search returns results\", function () {\r",
+							"    // Проверяем, что ответ содержит либо результаты, либо сообщение \"Товары не найдены\"\r",
+							"    const responseText = pm.response.text();\r",
+							"    pm.expect(responseText.includes(\"Товары не найдены\") || responseText.includes(\"ajax-result-item\")).to.be.true;\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "search",
+							"value": "Mac",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://applegadget/index.php?page=search_products.php",
+					"protocol": "http",
+					"host": [
+						"applegadget"
+					],
+					"path": [
+						"index.php"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "search_products.php"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "POST http://applegadget/ajax_cart.php",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is valid JSON\", function () {\r",
+							"    pm.response.to.have.jsonBody();\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Cart operation successful\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData).to.have.property(\"success\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded",
+						"type": "text"
+					},
+					{
+						"key": "",
+						"value": "",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "action=add&product_id=1&quantity=1",
+					"options": {
+						"raw": {
+							"language": "text"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://applegadget/ajax_cart.php",
+					"protocol": "http",
+					"host": [
+						"applegadget"
+					],
+					"path": [
+						"ajax_cart.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://applegadget/index.php?page=login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 or redirect\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 302]);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Login process\", function () {\r",
+							"    // Проверяем либо перенаправление, либо наличие формы\r",
+							"    const responseText = pm.response.text();\r",
+							"    pm.expect(responseText.includes(\"location\") || responseText.includes(\"form_log\")).to.be.true;\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "login=Тест&password=12345",
+					"options": {
+						"raw": {
+							"language": "text"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://applegadget/index.php?page=login",
+					"protocol": "http",
+					"host": [
+						"applegadget"
+					],
+					"path": [
+						"index.php"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "login"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
